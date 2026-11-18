@@ -1,4 +1,4 @@
-# ML Zoomcamp 2026 — Homework 6: Decision Trees and Ensemble Learning
+﻿# ML Zoomcamp 2026 ??Homework 6: Decision Trees and Ensemble Learning
 
 Notebook: [`[2026]_HW_06.ipynb`](./%5B2026%5D_HW_06.ipynb)
 
@@ -23,7 +23,7 @@ Ran locally with shared ML Zoomcamp `.venv` (nbclassic / script). Answers comput
 
 - Data: `data/car_fuel_efficiency_2026.csv` (2026 pinned release)
 - Launch: `bash run-nbclassic.sh` or `.\run-nbclassic.ps1` (port **8891**)
-- Kernel: this folder `.venv` → `ML\.venv`. Do not use `!pip` / `!wget`
+- Kernel: this folder `.venv` ??`ML\.venv`. Do not use `!pip` / `!wget`
 
 ---
 
@@ -46,7 +46,7 @@ df_train, df_val = train_test_split(
 
 ---
 
-## Q1 — Decision tree split feature
+## Q1 ??Decision tree split feature
 
 **Question:** `DecisionTreeRegressor(max_depth=1)`. Which original feature is used for the split?
 
@@ -76,7 +76,7 @@ print(export_text(dt, feature_names=dv.feature_names_))
 
 ---
 
-## Q2 — Random forest RMSE
+## Q2 ??Random forest RMSE
 
 **Question:** `RandomForestRegressor(n_estimators=10, random_state=1, n_jobs=-1)`. Validation RMSE?
 
@@ -103,7 +103,7 @@ Closest option (form rule): **1.837**
 
 ---
 
-## Q3 — n_estimators
+## Q3 ??n_estimators
 
 **Question:** Try `[10, 50, 100, 150]`, `random_state=1`. Which value has the lowest validation RMSE (3 decimal places)?
 
@@ -133,7 +133,7 @@ for n in [10, 50, 100, 150]:
 
 ---
 
-## Q4 — max_depth by mean RMSE
+## Q4 ??max_depth by mean RMSE
 
 **Question:** `max_depth` in `[10, 15, 20, 25]`. For each depth, `n_estimators` in `[10, 50, 100, 150]`. Best `max_depth` by mean RMSE. `random_state=1`.
 
@@ -167,7 +167,7 @@ for depth in [10, 15, 20, 25]:
 
 ---
 
-## Q5 — Feature importance
+## Q5 ??Feature importance
 
 **Question:** `n_estimators=10`, `max_depth=20`, `random_state=1`. Most important among:
 
@@ -202,7 +202,7 @@ Among the four choices, **vehicle_weight** is highest.
 
 ---
 
-## Q6 — XGBoost eta
+## Q6 ??XGBoost eta
 
 **Question:** 100 rounds. `eta` 0.3 vs 0.1. Which is best on validation RMSE?
 

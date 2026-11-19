@@ -1,10 +1,12 @@
-# SMA Zoomcamp 2026 — Capstone (floor build)
+# SMA Zoomcamp 2026 — Capstone
+
+**Product demo (Signal Desk):** Companion API/UI over frozen run artifacts. **This directory** is the graded ML pipeline and reproduction entry point.
 
 ## Problem
 
-Build an **end-to-end algo-trading workflow**: load the course combined equity dataset, engineer lecture features, train a **RandomForest** to flag 30-day forward return opportunities, apply a **probability threshold rule**, and **vector-simulate** fixed $100 trades with **0.2% fees** on the held-out test period.
+End-to-end **algo-trading workflow**: load the course combined equity dataset, engineer lecture features, train a **RandomForest** for 30-day forward return opportunities, apply a **probability threshold** rule, and **vector-simulate** fixed $100 trades with **0.2% fees** on the held-out test period.
 
-**Scope for attempt 1 (2026-11-20):** US large-cap panel from the course pipeline (Module 02 → Module 04). Korea/KRX or DART angles are documented as future upgrades in Module 5 homework, not required for the rubric floor.
+**Data scope:** Combined panel from course Modules 02–04 (prices, technical features, US macro, forward-return labels).
 
 ## Data sources (lecture)
 
@@ -26,14 +28,33 @@ Defined in `src/features.py` (`FEATURE_SETS`):
 
 - **TO_PREDICT:** `is_positive_growth_30d_future` (growth cutoff = 1.0)
 - **NUMERIC:** past growth, TA, patterns, custom (`ln_volume`, splits, etc.), macro
-- **DUMMIES:** `Month`, `Weekday`, `ticker_type` (Ticker / `month_wom` dropped for reduced model, as in HW4 Q1)
-- **Simulation label:** `growth_future_30d` (not used as input)
+- **DUMMIES:** `Month`, `Weekday`, `ticker_type` (Ticker / `month_wom` dropped for reduced model, as in Module 4 homework)
+- **Simulation label:** `growth_future_30d` (not used as a model input)
+
+## Derived features (rubric §2 — 20+ documented)
+
+| Feature | Description |
+|---------|-------------|
+| `ln_volume` | log(volume) stability |
+| `div_payout` | dividend event dummy |
+| `stock_split` | split event dummy |
+| `sma10_over_sma20` | short/long MA ratio |
+| `rsi_x_vol` | RSI × volatility interaction |
+| `yield_spread_10y_fed` | `DGS10 − FEDFUNDS` |
+| `hl_rel_sq` | squared high–low range (custom) |
+| `growth_vol_ratio` | past growth / volatility |
+| `month_sin`, `month_cos` | calendar seasonality |
+| `high_ln_volume` | above-median volume dummy |
+
+Plus lecture TA, patterns, macro, and dummy sets in `FEATURE_SETS` → **208** model columns after dummies (see `run.py` output).
 
 ## Model & strategy
 
-- **Model:** `RandomForestClassifier` (`n_estimators=100`, `max_depth=13`, `random_state=42`)
-- **Rule:** buy signal when `predict_proba >= 0.55` → column `pred_rf_0.55`
-- **Simulation:** vector sim on `split == "test"` only; capital assumption `100 × 30 × Q75(daily trades)`; approximate **CAGR** over 4 years (Module 4 formula)
+- **Models:** `RandomForestClassifier` (primary) + `DecisionTreeClassifier` (second lecture model)
+- **Rules:** buy when `predict_proba >= threshold` → `pred_rf_0.55`, `pred_rf_0.57`, `pred_dt_0.55`
+- **Tuning:** optional `python -m src.tuning` (`RandomizedSearchCV` on train/valid)
+- **Simulation:** vector sim on `split == "test"`; fees 0.2%; **CAGR**, **Sharpe**, **max drawdown** vs passive baseline (`src/benchmark.py`)
+- **EDA:** `python run_eda.py` → correlation chart in [`docs/figures/`](docs/figures/)
 
 ## Repository layout
 
@@ -57,22 +78,10 @@ SMA/Project/
 ```powershell
 . E:\IT_SPACES\AI\scripts\use_e_drive.ps1
 cd E:\IT_SPACES\AI\ZoomCamp\SMA\Project
-# Optional: junction .venv → ..\..\ML\.venv (see zoomcamp-shared-venv skill)
 E:\IT_SPACES\AI\ZoomCamp\ML\.venv\Scripts\python.exe run.py
 ```
 
-Dependencies: `requirements.txt` (already in shared `ML/.venv` if you completed Module 4).
-
-## Rubric floor (bold = 6 minimum)
-
-| Area | Evidence in this repo |
-|------|------------------------|
-| README problem | This file |
-| Lecture data sources | Table above + parquet from M02/M04 |
-| One frame + feature sets | `features.py` |
-| RandomForest / DecisionTree | `modeling.py` (RF) |
-| Vector sim ≥1 strategy | `simulation.py` |
-| `.py` modules + driver notebook/CLI | `src/*`, `run.py`, `project.ipynb` |
+Dependencies: `requirements.txt` (shared `ML/.venv` if you completed earlier modules).
 
 ## Verified run (local, 2026-11-18)
 
@@ -81,23 +90,46 @@ Dependencies: `requirements.txt` (already in shared `ML/.venv` if you completed 
 | Metric | Value |
 |--------|-------|
 | Rows (after filters) | 202,292 |
-| Features | 208 |
-| Strategy | `pred_rf_0.55` |
-| Test trades | 3,756 |
-| Avg trades / day (test) | ~6.06 |
-| Q75 trades / day | 7 |
-| Assumed capital (USD) | 21,000 |
-| Net P&L (USD) | ~12,983.6 |
-| CAGR (approx., 4y) | ~1.128 |
+| Features | 216 |
+| Primary strategy | `pred_rf_0.55` |
+| Test trades (primary) | 6,092 |
+| Q75 trades / day | 11 |
+| Assumed capital (USD) | 33,000 |
+| Net P&L (USD) | ~19,183.6 |
+| CAGR (approx., 4y) | ~1.121 |
+| Sharpe (daily P&L, test) | ~5.71 |
 
-Latest test-day signals (sample): `HINDUNILVR.NS`, `RELIANCE.NS`, `SBIN.NS` on `2026-09-18` — `growth_future_30d` may be **NaN** at the dataset tail (no full 30d forward window).
+Also compare `pred_rf_0.57`, `pred_dt_0.55`, and passive baseline via `run.py` (see `src/benchmark.py`).
+
+Latest test-day signals (sample): `RELIANCE.NS`, `SBIN.NS` on `2026-09-18`. At the dataset tail, `growth_future_30d` can be **NaN** when the 30-day forward window is not yet observable.
 
 ## Reproduce
 
 1. Place or build the combined parquet (Module 02).
-2. `python run.py` — prints simulation stats + latest test-day tickers with signals.
-3. Open `project.ipynb` and run all cells (same pipeline).
+2. Run `run.py` — primary simulation, **multi-strategy comparison**, latest signals.
+3. `python run_eda.py` — EDA summary + figure.
+4. `python -m src.download --regime refresh` — rebuild instructions (second automation regime).
+5. Open `project.ipynb` and run all cells (same pipeline).
 
-## Future upgrades (post-deadline)
+## Documentation
 
-- Second strategy (`sim2_*`, threshold 0.57), benchmark vs S&P, KRX tickers, incremental refresh/Cron — per official [project rubric](https://github.com/DataTalksClub/stock-markets-analytics-zoomcamp/tree/main/projects/README.md).
+| Doc | Rubric |
+|-----|--------|
+| [`docs/FINDINGS.md`](docs/FINDINGS.md) | Problem steps, difficulties, reproduction |
+| [`docs/AUTOMATION.md`](docs/AUTOMATION.md) | Cron, two data regimes, export to Signal Desk |
+
+## Course project rubric (self-check)
+
+Official checklist: [course `projects/README.md`](https://github.com/DataTalksClub/stock-markets-analytics-zoomcamp/blob/main/projects/README.md).
+
+| Block | Evidence in this repo |
+|-------|----------------------|
+| Problem | This README + [`FINDINGS.md`](docs/FINDINGS.md) |
+| Data | Lecture sources table; derived features above |
+| EDA | `run_eda.py`, `src/eda.py`, `docs/figures/` |
+| Modeling | RF + DT; thresholds; `src/tuning.py` |
+| Simulation | `src/simulation.py`, `src/benchmark.py`, `run.py` comparison |
+| Automation | `run.py`, `project.ipynb`, `docs/AUTOMATION.md` |
+| Bonus (live) | [signal-desk](https://github.com/zakard114/signal-desk) Docker / Render / Ops |
+
+**Portfolio demo:** https://signal-desk-c3dx.onrender.com

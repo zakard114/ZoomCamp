@@ -2,9 +2,6 @@
 
 Notebook: [`ML_HW09.ipynb`](./ML_HW09.ipynb)
 
-Official: [`materials/homework.md`](./materials/homework.md) (do not edit)  
-Submit: https://courses.datatalks.club/ml-zoomcamp-2026/homework/hw09
-
 ---
 
 ## Form answers

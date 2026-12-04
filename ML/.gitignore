@@ -44,3 +44,29 @@ uv.lock
 
 # Module 04 homework CSV (pinned 2026 lead-scoring release)
 04/HW_04/data/
+
+# Module 08 / 09 local notepads
+08/deep-learning.txt
+09/serverless.txt
+09/HW_09.txt
+
+# Module 09 homework: large ONNX + sample (checksummed downloads)
+09/HW_09/hair_classifier_v1.onnx
+09/HW_09/hair_classifier_v1.onnx.data
+09/HW_09/sample.jpeg
+09/HW_09/data/
+09/HW_09/__pycache__/
+09/HW_09/.ipynb_checkpoints/
+
+# Module 09 serverless lesson: local model weights (not in git)
+09/serverless/**/*.h5
+09/serverless/**/*.tflite
+09/serverless/**/*.onnx
+09/serverless/**/__pycache__/
+09/serverless/**/.ipynb_checkpoints/
+
+# Module 09 local notes
+09/serverless.txt
+
+# Module 09 sparse upstream clone
+_upstream_m09/

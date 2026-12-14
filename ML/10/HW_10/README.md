@@ -1,4 +1,4 @@
-﻿# Homework 10 — Kubernetes and Model Serving (2026)
+# Homework 10 — Kubernetes and Model Serving (2026)
 
 | File | Role |
 |------|------|
@@ -10,7 +10,9 @@
 
 **Homework URL (form):** https://github.com/zakard114/ZoomCamp/tree/main/ML/10/HW_10  
 
-**Submit answers:** https://courses.datatalks.club/ml-zoomcamp-2026/homework/hw10  
+**Submit (tabs):** https://datatalks.club/courses/ml-zoomcamp/10-kubernetes/homework/intro  
+
+**Submit (form):** https://courses.datatalks.club/ml-zoomcamp-2026/homework/hw10  
 
 Official upstream: https://github.com/DataTalksClub/machine-learning-zoomcamp/tree/main/cohorts/2026/homework/10-kubernetes
 

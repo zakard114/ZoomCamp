@@ -10,12 +10,6 @@
 
 **Homework URL (form):** https://github.com/zakard114/ZoomCamp/tree/main/ML/10/HW_10  
 
-**Submit (tabs):** https://datatalks.club/courses/ml-zoomcamp/10-kubernetes/homework/intro  
-
-**Submit (form):** https://courses.datatalks.club/ml-zoomcamp-2026/homework/hw10  
-
-Official upstream: https://github.com/DataTalksClub/machine-learning-zoomcamp/tree/main/cohorts/2026/homework/10-kubernetes
-
 **Docker image:** `zoomcamp-model:2026-hw10` from [`ML/05/HW_05`](../../05/HW_05/)  
 **Test client:** [`q6_test.py`](../../05/HW_05/q6_test.py) on `localhost:9696`  
 **Cluster:** `kind create cluster --name mlzoomcamp-2026`

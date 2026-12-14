@@ -27,17 +27,11 @@ https://github.com/zakard114/ZoomCamp/tree/main/ML/10/HW_10
 
 ## Setup
 
-Shared ML Zoomcamp `.venv` (junction). nbclassic on port **8897**. E: caches only. No `!pip`.
-
 - Image: `zoomcamp-model:2026-hw10` from [`ML/05/HW_05`](../../05/HW_05/)
 - Client: [`ML/05/HW_05/q6_test.py`](../../05/HW_05/q6_test.py) → API on `localhost:9696`
 - Manifests: `deployment.yaml`, `service.yaml`, `hpa.yaml`
 - Cluster: `kind create cluster --name mlzoomcamp-2026` (context `kind-mlzoomcamp-2026`)
-- Launch: `.\run-nbclassic.ps1`
-
-```powershell
-. E:\IT_SPACES\AI\scripts\use_e_drive.ps1
-```
+- Optional local notebook: `run-nbclassic.ps1` / `run-nbclassic.sh`
 
 ---
 
@@ -45,17 +39,17 @@ Shared ML Zoomcamp `.venv` (junction). nbclassic on port **8897**. E: caches onl
 
 **Question:** Run the container and `q6_test.py`. Report `conversion_probability` to three decimal places (tolerance ±0.005).
 
-```powershell
-cd E:\IT_SPACES\AI\ZoomCamp\ML\05\HW_05
+```bash
+cd ML/05/HW_05
 docker build -t zoomcamp-model:2026-hw10 .
 docker run --rm -p 9696:9696 zoomcamp-model:2026-hw10
 ```
 
 Other terminal:
 
-```powershell
-cd E:\IT_SPACES\AI\ZoomCamp\ML\05\HW_05
-E:\IT_SPACES\AI\ZoomCamp\ML\.venv\Scripts\python.exe q6_test.py
+```bash
+cd ML/05/HW_05
+python q6_test.py
 ```
 
 **Output:**
@@ -72,7 +66,7 @@ E:\IT_SPACES\AI\ZoomCamp\ML\.venv\Scripts\python.exe q6_test.py
 
 **Question:** Record `kind --version` and `kubectl version --client`. Not graded as multiple choice.
 
-```powershell
+```bash
 kind --version
 kubectl version --client
 ```
@@ -103,7 +97,7 @@ kubectl version --client
 - ExternalName
 - LoadBalancer
 
-```powershell
+```bash
 kubectl get services --context kind-mlzoomcamp-2026
 ```
 
@@ -120,7 +114,7 @@ kubectl get services --context kind-mlzoomcamp-2026
 - `kind load docker-image`
 - `kubectl apply`
 
-```powershell
+```bash
 kind load docker-image zoomcamp-model:2026-hw10 --name mlzoomcamp-2026
 ```
 
@@ -137,7 +131,7 @@ kind load docker-image zoomcamp-model:2026-hw10 --name mlzoomcamp-2026
 - `9000`
 - `9696`
 
-```powershell
+```bash
 kubectl apply -f deployment.yaml --context kind-mlzoomcamp-2026
 kubectl describe deployment subscription --context kind-mlzoomcamp-2026
 ```
@@ -162,16 +156,16 @@ Readiness:      http-get http://:9696/health
 - `app: lead-scoring`
 - `app: zoomcamp-model`
 
-```powershell
+```bash
 kubectl apply -f service.yaml --context kind-mlzoomcamp-2026
 kubectl port-forward service/subscription 9696:80 --context kind-mlzoomcamp-2026
 ```
 
 Other terminal:
 
-```powershell
-cd E:\IT_SPACES\AI\ZoomCamp\ML\05\HW_05
-E:\IT_SPACES\AI\ZoomCamp\ML\.venv\Scripts\python.exe q6_test.py
+```bash
+cd ML/05/HW_05
+python q6_test.py
 ```
 
 **Output:**
@@ -198,7 +192,7 @@ E:\IT_SPACES\AI\ZoomCamp\ML\.venv\Scripts\python.exe q6_test.py
 maxReplicas: 3
 ```
 
-```powershell
+```bash
 kubectl apply -f hpa.yaml --context kind-mlzoomcamp-2026
 ```
 
@@ -222,6 +216,6 @@ Optional links (up to 7 on form). Tag `#mlzoomcamp`. Remove secrets before posti
 
 ## Clean up
 
-```powershell
+```bash
 kind delete cluster --name mlzoomcamp-2026
 ```

@@ -7,7 +7,7 @@ Upstream: https://github.com/DataTalksClub/machine-learning-zoomcamp/tree/main/c
 **Course form (graded answers):** https://courses.datatalks.club/ml-zoomcamp-2026/homework/hw10  
 
 **Homework URL (paste into form `homework_url`):**  
-https://github.com/zakard114/ZoomCamp/tree/main/ML/10/HW_10
+https://github.com/zakard114/ZoomCamp/tree/cursor/ml-2026-hw03-setup/ML/10/HW_10
 
 ---
 

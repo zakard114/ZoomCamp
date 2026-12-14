@@ -8,7 +8,7 @@
 | `materials/` | Official reference copies — do not edit |
 | `run-nbclassic.ps1` / `run-nbclassic.sh` | nbclassic on port **8897** |
 
-**Homework URL (form):** https://github.com/zakard114/ZoomCamp/tree/main/ML/10/HW_10  
+**Homework URL (form):** https://github.com/zakard114/ZoomCamp/tree/cursor/ml-2026-hw03-setup/ML/10/HW_10  
 
 **Submit answers:** https://courses.datatalks.club/ml-zoomcamp-2026/homework/hw10  
 

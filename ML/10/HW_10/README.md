@@ -1,4 +1,4 @@
-# Homework 10 — Kubernetes and Model Serving (2026)
+﻿# Homework 10 — Kubernetes and Model Serving (2026)
 
 | File | Role |
 |------|------|

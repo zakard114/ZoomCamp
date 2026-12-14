@@ -14,7 +14,7 @@ https://github.com/zakard114/ZoomCamp/tree/main/ML/10/HW_10
 | # | Answer |
 |---|--------|
 | 1 | **0.770** |
-| 2 | (environment notes only — not graded) |
+| 2 | `kind version 0.27.0`, `kubectl` client `v1.29.2` (notes; not graded MC) |
 | 3 | **Pod** |
 | 4 | **ClusterIP** |
 | 5 | **kind load docker-image** |
